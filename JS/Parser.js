@@ -1,4 +1,3 @@
-
 var mode = $resourceType;
 
 var keep = "";
@@ -277,7 +276,7 @@ function rename(entries) {
 
         $notification.post(
             "解析器",
-            "筛选⇣",
+            "",
             "保留 " + kept + "个节点 ➟ 排除 " + excluded + "个节点"
         );
     }
