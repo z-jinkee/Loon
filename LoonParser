@@ -1,5 +1,5 @@
 #!name = 订阅解析器
-#!desc = 解析整理节点名称 可使用替换小火箭UA拉取订阅节点
+#!desc = 解析订阅整理节点筛选改名 可使用替换小火箭UA拉取订阅完整节点
 #!icon = https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5HrGCnE-s63rkWOO7wUQW6qxB24rghVkUr4ootRIajvINlt2T
 #!type = parser
 #!loon_version = 3.5.0
