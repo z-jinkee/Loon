@@ -4,7 +4,7 @@
 
 [Rewrite]
 request if ${url} ~= /^http:\/\/log\.kuwo\.cn\/music\.yl\?encv=1/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/(?:advert\/earning\/app\/config|service\/collect|service\/conf\/all|service\/global\/config\/vipEnter|pay\/vip\/lowPriceText|service\/banner|advert\/free\/config)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/(?:advert\/earning\/app\/config|service\/conf\/all|service\/global\/config\/vipEnter|pay\/vip\/lowPriceText|service\/banner|advert\/free\/config|popup)/i then reject_dict(200)
 response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list/i then response.json.jq(".data.hotWord|=.[10:]|.data|=del(.kingKong,.searchFind,.hotTopic)")
 response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/play\/sound\/effect\/list/i then response.json.jq(".data.list[]|=(.vipType=\"free\"|.audition=0|.url=\"\"|del(.auditionMusic))")
 response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index/i then response.json.jq(".data.moduleList|=map(select(.id!=0 and .id!=6 and .id!=5 and .id!=9 and .id!=4 and .id!=13))")
