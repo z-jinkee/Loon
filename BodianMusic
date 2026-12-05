@@ -2,14 +2,15 @@
 #!desc = 会员调试最高无损畅听 精简页面屏蔽贴片广告轮播广告弹窗广告
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/90/9c/52909cfd-0898-ac22-8907-052708a05375/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.png
 
+[Rule]
+URL-REGEX,"^http:\/\/log\.kuwo\.cn\/music",REJECT-DROP
+
 [Rewrite]
-request if ${url} ~= /^http:\/\/log\.kuwo\.cn\/music\.yl\?encv=1/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/(?:advert\/earning\/app\/config|service\/conf\/all|service\/global\/config\/vipEnter|pay\/vip\/lowPriceText|service\/banner|advert\/free\/config|popup)/i then reject_dict(200)
-response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list/i then response.json.jq(".data.hotWord|=.[10:]|.data|=del(.kingKong,.searchFind,.hotTopic)")
-response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/play\/sound\/effect\/list/i then response.json.jq(".data.list[]|=(.vipType=\"free\"|.audition=0|.url=\"\"|del(.auditionMusic))")
+response if ${url} ~= /^https:\/\/us\.l\.qq\.com\/exapp/i then response.json.jq(".data[]|.list|=map(if .is_empty!=1 then .img=\"\"|.video=\"\"|.app_download_info.applogo=\"\"|.ext.applogo=\"\"|.ext.applogo512=\"\"|.begintime=0|.endtime=0|.timelife=0|.video_duration=0|.video_timelife=0|.popup_poster_info.appear_time=0|.popup_poster_info.disappear_time=0 else . end)")
 response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index/i then response.json.jq(".data.moduleList|=map(select(.id!=0 and .id!=6 and .id!=5 and .id!=9 and .id!=4 and .id!=13))")
-response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene/i then response.json.jq(".data.showShopEntry=false|.data.HotSplashOrPop=0|.data.warmStartDialog.interval=0|.data.warmStartDialog.count=0|.data.AllDialogIntervals=0")
-response if ${url} ~= /^https:\/\/us\.l\.qq\.com\/exapp/i then response.json.jq(".data[].list[].img=\"\"|.data[].list[].img2=\"\"|.data[].list[].video=\"\"|.data[].list[].corporate_logo=\"\"|.data[].list[].app_download_info.applogo=\"\"|.data[].list[].ext.applogo=\"\"|.data[].list[].ext.applogo512=\"\"|.data[].list[].ext.alist[\"2025\"].aid.iconurl=\"\"|.data[].list[].floating_zone.image_url=\"\"")
+response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list/i then response.json.jq(".data |= del(.hotTopic,.searchFind,.kingKong,.globalJumpInfo) | .data.hotWord |= .[10:]")
+response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene/i then response.json.replace("data.showShopEntry", false)
+response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/(?:service\/global\/config\/vipEnter|pay\/vip\/lowPriceText|popup|service\/banner|advert\/free\/config)/i then response.body.mock("json", "{\"code\": 439}", 200)
 
 [Script]
 response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/play\/music\/v2\/(checkRight|audioUrl)/i then script("https://github.com/z-jinkee/Loon/raw/refs/heads/main/JS/Bdian.js") with tag="请求播放", timeout=5, requires_body=true
